@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hydrology</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #container {
+            position: relative;
+            width: 1690px;
+            height: 950px;
+            background-color: grey;
+            margin: 0 auto;
+        }
+
+        #head {
+            position: relative;
+            width: 100%;
+            height: 10%;
+            background-color: rgb(82, 154, 249);
+            background-image: url('hai.png');
+            background-size: cover;
+            background-position: 60% 65%;
+            background-repeat: no-repeat;
+            margin: auto;
+        }
+
+        #menu {
+            background-image: url(yu1.jpeg);
+            width: 15%;
+            height: 85%;
+            float: left;
+            background-color: rgb(45, 124, 177);
+            margin: auto;
+        }
+
+        #content {
+            position: relative;
+            width: 85%;
+            height: 85%;
+            float: left;
+            background-color: #f0f7ff;
+            margin: auto;
+        }
+
+        #footer {
+            width: 100%;
+            height: 5%;
+            background-color: green;
+            clear: both;
+            margin: auto;
+        }
+
+        #head .search {
+            background-color: skyblue;
+            float: left;
+            margin-left: 300px;
+            width: 600px;
+            height: 50px;
+        }
+
+        .search input {
+            text-align: left;
+            float: left;
+            width: 500px;
+            height: 50px;
+            border: 1px solid skyblue;
+            font-size: 20px;
+            background-color: white;
+            color: #999;
+        }
+
+
+        .head_search_button {
+            float: left;
+            width: 98px;
+            height: 50px;
+            background-color: skyblue;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .head_search_button:hover {
+            background-color: rgb(58, 150, 255);
+            color: rgb(217, 212, 249);
+
+        }
+
+        .menu-button {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(129, 230, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button1 {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(58, 150, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button:hover {
+            background-color: rgb(58, 150, 255);
+        }
+
+        .menu-button.active {
+            background-color: rgb(58, 150, 255);
+        }
+
+        #content .title {
+            margin-top: 10px;
+            color: #2d7cb1;
+            border-bottom: 2px solid #59b1e6;
+            padding: 0 30px;
+        }
+
+        .get_subscribe {
+            display: inline-block;
+            background-color: #bbdefb;
+            height: 702px;
+            width: 480px;
+            transition: all 0.3s;
+        }
+
+        .select_option {
+            width: 150px;
+            height: 35px;
+            font-weight: 400;
+            font-size: large;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        #data_type,
+        #data_indicator,
+        #data_source,
+        #data_place {
+            margin-left: 10px;
+            font-size: x-large;
+            font-weight: 600;
+        }
+
+        #form_subscribe {
+            display: inline-block;
+            background-color: none;
+            width: 500px;
+            height: 350px;
+        }
+
+        #submit_btn {
+            background-color: skyblue;
+            width: 100px;
+            height: 40px;
+            border-radius: 10px;
+            margin-left: 350px;
+            color: white;
+        }
+
+        #submit_btn:hover {
+            background-color: #2d7cb1;
+            color: #f0f7ff;
+        }
+
+        #set_how {
+            display: inline-block;
+            background-color: none;
+            height: 300px;
+            font-size: large;
+            font-weight: 600;
+        }
+
+        .get_way {
+            width: 50px;
+            height: 20px;
+            font-weight: 20;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        #subscribe_iframe {
+            position: absolute;
+            top: 160px;
+            left: 480px;
+            width: 932px;
+            height: 600px;
+        }
+
+        .lit_title {
+            position: absolute;
+            top: 90px;
+            left: 500px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+        <div id="head">
+            <br>
+            <h1 style="margin-left: 50px; margin-top: -5px; color: rgb(197, 252, 254);  float: left;"><b>海洋数据收集系统</b>
+            </h1>
+            <div class="search">
+                <input type="button" value="请输入搜索内容" onclick="goToPage('/ouc/page_search.html')">
+                <button type="button" class="head_search_button">搜索</button>
+            </div>
+        </div>
+
+        <div id="menu">
+            <h2 style="margin-left:30px ;color:bisque"><b><i>导航栏</i><button type="button" class="menu-button"
+                        onclick="goToPage('index.html')">首页</button></b></h2>
+            <div class="data_control">
+                <p id="menu_p1" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分类管理</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_hydrology.html')">水文数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_weather.html')">气象数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_biology.html')">生物数据</button>
+            </div>
+
+            <div class="data_collection">
+                <p id="menu_p2" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据操作</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_collect_data.html')">数据采集</button>
+            </div>
+
+            <div class="data_analyse">
+                <p id="menu_p3" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分析</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_history_data.html')">历史数据</button>
+                <br><br>
+                <button type="button" class="menu-button"
+                    onclick="goToPage('/ouc/page_history_data_analyze.html')">历史查询分析</button>
+            </div>
+
+            <div class="my_subscribe">
+                <p id="menu_p4" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>用户服务</b></p>
+                <button type="button" class="menu-button1">我的订阅</button>
+            </div>
+
+        </div>
+
+        <div id="content">
+            <div class="title">
+                <h3 style="font-size: 30px;"><b><i>订阅详情</i></b></h3>
+            </div>
+            <div class="get_subscribe">
+                <form action="#" method="post" id="form_subscribe">
+                    <h3 style="font-size: x-large;font-weight: 600;margin-left:20px;">添加订阅</h3>
+                    <div class="type">
+                        <label for="data_type" id="data_type">数据类型：</label>
+                        <select name="data_type" id='type_select' class="select_option">
+                            <option value="">请选择类型</option>
+                            <option value="hydrology">水文</option>
+                            <option value="weather">气象</option>
+                            <option value="biology">生物</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div class="indicator">
+                        <label for="data_type" id="data_indicator">指标名：</label>
+                        <select name="data_type" id='indicator_select1' class="select_option" disabled>
+                            <option value="next">请先选则类型</option>
+                        </select>
+                        <select name="data_type" id='indicator_select2' class="select_option" disabled>
+                            <option value="next">请先选则类型</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div class="place">
+                        <label for="data_place" id="data_place">检测海域：</label>
+                        <select name="data_place" id="place_select" class="select_option">
+                            <option value="">请选择海域</option>
+                            <option value="bohai">渤海</option>
+                            <option value="huanghai">黄海</option>
+                            <option value="donghai">东海</option>
+                            <option value="nanhai">南海</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div class="source">
+                        <label for="data_source" id="data_source">数据来源：</label>
+                        <select name="data_source" id='source_select' class="select_option" disabled>
+                            <option value="next">请先选择海域</option>
+                        </select>
+                    </div>
+                    <input type="submit" value="确定添加" id="submit_btn">
+                </form>
+                <br>
+                <form action="#" method="post" id="set_how">
+                    <h2 style="padding-left: 20px;">订阅设置</h2>
+                    <div class="way">
+                        <h3 style="padding-left: 10px; font-size: x-large;">通知方式</h3>
+                        <input type="checkbox" class="get_way" value="1" checked>系统消息
+                        <input type="checkbox" class="get_way" value="1">邮件
+                        <input type="checkbox" class="get_way" value="1">短信
+                    </div>
+                    <div class="how_ofen">
+                        <h3 style="padding-left: 10px; font-size: x-large;">通知频率</h3>
+                        <input type="radio" name='how_often'class="get_way" value="1" checked>每日
+                        <input type="radio" name='how_often'class="get_way" value="1">每周
+                        <input type="radio" name='how_often'class="get_way" value="1">每月
+                    </div>
+                    <input type="submit" value="确定设置" id="submit_btn">
+                </form>
+            </div>
+            <div class="lit_title">
+                <h3 style="font-size: 25px;"><b><i>订阅列表</i></b></h3>
+            </div>
+            <iframe src="/ouc/table_subscribe_data.html" frameborder="1" id="subscribe_iframe"></iframe>
+        </div>
+
+        <div id="footer">
+        </div>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.menu-button');
+            buttons.forEach(button => {
+                button.addEventListener('click', function () {
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+        function goToPage(url) {
+            window.location.href = url;
+        };
+
+        const sourceData ={
+            huanghai:[
+                {value:'jcz1',text:'黄海监测站1'},
+                {value:'jcz2',text:'黄海监测站2'},
+                {value:'wx1',text:'黄海卫星1'},
+                {value:'wx2',text:'黄海卫星2'},
+                {value:'wx4',text:'黄海卫星4'},
+                {value:'wx6',text:'黄海卫星6'},
+                {value:'qxz2',text:'黄海气象站2'},
+                {value:'qxz4',text:'黄海气象站4'},
+                {value:'qxz6',text:'黄海气象站6'},
+                {value:'cyc1',text:'黄海采样船1'},
+                {value:'swz2',text:'黄海生物站2'},
+                {value:'swz4',text:'黄海生物站4'},
+                {value:'swz9',text:'黄海生物站9'},
+            ],
+            bohai:[
+                {value:'jcz1',text:'渤海监测站1'},
+                {value:'jcz4',text:'渤海监测站4'},
+                {value:'jcz6',text:'渤海监测站6'},
+                {value:'jcz8',text:'渤海监测站8'},
+                {value:'jcz9',text:'渤海监测站9'},
+                {value:'wx2',text:'渤海卫星2'},
+                {value:'wx4',text:'渤海卫星4'},
+                {value:'qxz1',text:'渤海气象站1'},
+                {value:'qxz3',text:'渤海气象站3'},
+                {value:'qxz8',text:'渤海气象站8'},
+                {value:'swz1',text:'渤海生物站1'},
+                {value:'swz6',text:'渤海生物站6'},
+                {value:'swz8',text:'渤海生物站8'},
+            ],
+            donghai:[
+                {value:'jcz1',text:'东海监测站1'},
+                {value:'jcz2',text:'东海监测站2'},
+                {value:'jcz7',text:'东海监测站7'},
+                {value:'wx3',text:'东海卫星3'},
+                {value:'wx6',text:'东海卫星6'},
+                {value:'qxz1',text:'东海气象站1'},
+                {value:'qxz2',text:'东海气象站2'},
+                {value:'qxz3',text:'东海气象站3'},
+                {value:'qxz7',text:'东海气象站7'},
+                {value:'qxz9',text:'东海气象站9'},
+                {value:'cyc1',text:'东海采样船1'},
+                {value:'swz1',text:'东海生物站1'},
+                {value:'swz2',text:'东海生物站2'},
+                {value:'swz3',text:'东海生物站3'},
+                {value:'swz7',text:'东海生物站7'},
+            ],
+            nanhai:[
+                {value:'jcz2',text:'南海监测站2'},
+                {value:'jcz3',text:'南海监测站3'},
+                {value:'jcz5',text:'南海监测站5'},
+                {value:'wx2',text:'南海卫星2'},
+                {value:'wx5',text:'南海卫星5'},
+                {value:'qxz2',text:'南海气象站2'},
+                {value:'qxz5',text:'南海气象站5'},
+                {value:'cyc2',text:'南海采样船2'},
+                {value:'swz2',text:'南海生物站2'},
+                {value:'swz3',text:'南海生物站3'},
+                {value:'swz5',text:'南海生物站5'},
+            ]
+        }
+
+        const indicatorData = {
+            hydrology: [
+                { value: 'sw', text: '水温' },
+                { value: 'yd', text: '盐度' },
+                { value: 'ss', text: '水深' },
+                { value: 'ls', text: '流速' },
+                { value: 'll', text: '流量' },
+            ],
+            weather: [
+                { value: 'fs', text: '风速' },
+                { value: 'jsl', text: '降水量' },
+                { value: 'njd', text: '能见度' },
+                { value: 'p', text: '气压' },
+            ],
+            biology: [
+                { value: 'swzlffd', text: '生物种类丰富度' },
+                { value: 'swl', text: '生物量' },
+                { value: 'swjll', text: '生物积累量' },
+                { value: 'swdyszs', text: '生物多样性指数' },
+                { value: 'yszqzb', text: '优势种群占比' }
+            ]
+        }
+        const typeSelect = document.getElementById('type_select')
+        const indicatorSelect1 = document.getElementById('indicator_select1')
+        const indicatorSelect2 = document.getElementById('indicator_select2')
+        const placeSelect = document.getElementById('place_select')
+        const sourceSelect = document.getElementById('source_select')
+        placeSelect.addEventListener('change', updatesourceOptions)
+        typeSelect.addEventListener('change', updateindicatorOptions)
+
+        function updatesourceOptions() {
+            sourceSelect.innerHTML=''
+            const selectedPlace =placeSelect.value
+            if(selectedPlace){
+                sourceSelect.disabled = false
+                const defaultOption=document.createElement('option')
+                defaultOption.text = '请选择数据源'
+                defaultOption.value = ''
+                sourceSelect.appendChild(defaultOption)
+
+                 sourceData[selectedPlace].forEach(source=>{
+                    const option=document.createElement('option')
+                    option.value = source.value
+                    option.text = source.text
+                    sourceSelect.appendChild(option)
+                 })
+            }else{
+                sourceSelect.disabled = true
+                const defaultOption = document.createElement('option')
+                defaultOption.value = ''
+                defaultOption.text = '请先选择海域'
+                sourceSelect.appendChild(defaultOption)
+            }
+        }
+
+        function updateindicatorOptions() {
+            indicatorSelect1.innerHTML = '';
+            indicatorSelect2.innerHTML = '';
+            const selectedType = this.value;
+
+            if (selectedType) {
+                indicatorSelect1.disabled = false;
+                indicatorSelect2.disabled = false;
+
+                const defaultOption1 = document.createElement('option');
+                defaultOption1.value = '';
+                defaultOption1.text = '请选择指标';
+                indicatorSelect1.appendChild(defaultOption1);
+
+                const defaultOption2 = document.createElement('option');
+                defaultOption2.value = '';
+                defaultOption2.text = '请选择指标';
+                indicatorSelect2.appendChild(defaultOption2);
+
+                indicatorData[selectedType].forEach(indicator => {
+                    const option1 = document.createElement('option');
+                    option1.value = indicator.value;
+                    option1.text = indicator.text;
+                    indicatorSelect1.appendChild(option1);
+
+                    const option2 = document.createElement('option');
+                    option2.value = indicator.value;
+                    option2.text = indicator.text;
+                    indicatorSelect2.appendChild(option2);
+                });
+            } else {
+                indicatorSelect1.disabled = true;
+                indicatorSelect2.disabled = true;
+
+                const defaultOption1 = document.createElement('option');
+                defaultOption1.value = '';
+                defaultOption1.text = '请先选择类型';
+                indicatorSelect1.appendChild(defaultOption1);
+
+                const defaultOption2 = document.createElement('option');
+                defaultOption2.value = '';
+                defaultOption2.text = '请先选择类型';
+                indicatorSelect2.appendChild(defaultOption2);
+            }
+        }
+
+    </script>
+</body>
+
+</html>

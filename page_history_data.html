@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hydrology</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #container {
+            position: relative;
+            width: 1690px;
+            height: 950px;
+            background-color: grey;
+            margin: 0 auto;
+        }
+
+        #head {
+            position: relative;
+            width: 100%;
+            height: 10%;
+            background-color: rgb(82, 154, 249);
+            background-image: url('hai.png');
+            background-size: cover;
+            background-position: 60% 65%;
+            background-repeat: no-repeat;
+            margin: auto;
+        }
+
+        #menu {
+            background-image: url(yu1.jpeg);
+            width: 15%;
+            height: 85%;
+            float: left;
+            background-color: rgb(45, 124, 177);
+            margin: auto;
+        }
+
+        #content {
+            position: relative;
+            width: 85%;
+            height: 85%;
+            float: left;
+            background-color: #f0f7ff;
+            margin: auto;
+        }
+
+        #footer {
+            width: 100%;
+            height: 5%;
+            background-color: green;
+            clear: both;
+            margin: auto;
+        }
+
+        #head .search {
+            background-color: skyblue;
+            float: left;
+            margin-left: 300px;
+            width: 600px;
+            height: 50px;
+        }
+
+        .search input {
+            text-align: left;
+            float: left;
+            width: 500px;
+            height: 50px;
+            border: 1px solid skyblue;
+            font-size: 20px;
+            background-color: white;
+            color: #999;
+        }
+
+
+        .head_search_button {
+            float: left;
+            width: 98px;
+            height: 50px;
+            background-color: skyblue;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .head_search_button:hover {
+            background-color: rgb(58, 150, 255);
+            color: rgb(217, 212, 249);
+
+        }
+
+        .menu-button {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(129, 230, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button1 {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(58, 150, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button:hover {
+            background-color: rgb(58, 150, 255);
+        }
+
+        .menu-button.active {
+            background-color: rgb(58, 150, 255);
+        }
+
+        #content .title {
+            margin-top: 10px;
+            color: #2d7cb1;
+            border-bottom: 2px solid #59b1e6;
+            padding: 0 30px;
+        }
+
+        .check {
+            position: relative;
+            width: 98%;
+            height: 100px;
+            background-color: none;
+        }
+
+        .source {
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            font-size: large;
+        }
+
+        .time {
+            position: absolute;
+            top: 20px;
+            left: 300px;
+            font-size: large;
+        }
+
+        #time-range-start {
+            width: 200px;
+            height: 35px;
+            font-size: 20px;
+        }
+
+        #time-range-end {
+            width: 200px;
+            height: 35px;
+            font-size: 20px;
+        }
+
+        #select_btn {
+            position: absolute;
+            width: 100px;
+            height: 50px;
+            background-color: skyblue;
+            border: 1px solid rgb(58, 150, 255);
+            color: white;
+            font-size: large;
+            left: 1000px;
+            top: 20px;
+        }
+
+        #select_btn:hover {
+            background-color: rgb(58, 150, 255);
+        }
+
+        #table_history_iframe {
+            width: 100%;
+            height: 480px;
+        }
+
+        .filter-area {
+            margin-top: 10px;
+            background-color: #bbdefb;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            /* 自适应换行 */
+            gap: 20px;
+            /* 元素间距 */
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-item label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            min-width: 180px;
+        }
+
+        .filter-actions {
+            margin-left: auto;
+            /* 靠右对齐 */
+            display: flex;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        #btn-query {
+            background-color: #59b1e6;
+            color: white;
+        }
+
+        #btn-reset {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        #btn-query:hover {
+            background-color: #2d7cb1;
+        }
+
+        #btn-reset:hover {
+            background-color: #ddd;
+        }
+
+        #lead_out {
+            position: absolute;
+            width: 100px;
+            height: 50px;
+            color: white;
+            background-color: #59b1e6;
+            font-size: large;
+            border: 1px solid rgb(58, 150, 255);
+            top: 730px;
+            left: 1320px;
+            border-radius: 10px;
+        }
+
+        #lead_out:hover {
+            background-color: rgb(58, 150, 255);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+        <div id="head">
+            <br>
+            <h1 style="margin-left: 50px; margin-top: -5px; color: rgb(197, 252, 254);  float: left;"><b>海洋数据收集系统</b>
+            </h1>
+            <div class="search">
+                <input type="button" value="请输入搜索内容" onclick="goToPage('/ouc/page_search.html')">
+                <button type="button" class="head_search_button">搜索</button>
+            </div>
+        </div>
+
+        <div id="menu">
+            <h2 style="margin-left:30px ;color:bisque"><b><i>导航栏</i><button type="button" class="menu-button"
+                        onclick="goToPage('index.html')">首页</button></b></h2>
+            <div class="data_control">
+                <p id="menu_p1" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分类管理</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_hydrology.html')">水文数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_weather.html')">气象数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_biology.html')">生物数据</button>
+            </div>
+
+            <div class="data_collection">
+                <p id="menu_p2" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据操作</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_collect_data.html')">数据采集</button>
+            </div>
+
+            <div class="data_analyse">
+                <p id="menu_p3" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分析</b></p>
+                <button type="button" class="menu-button1">历史数据</button>
+                <br><br>
+                <button type="button" class="menu-button"
+                    onclick="goToPage('/ouc/page_history_data_analyze.html')">历史查询分析</button>
+            </div>
+
+            <div class="my_subscribe">
+                <p id="menu_p4" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>用户服务</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_subscribe.html')">我的订阅</button>
+            </div>
+
+        </div>
+
+        <div id="content">
+            <div class="title">
+                <h3 style="font-size: 30px;"><b><i>历史数据</i></b></h3>
+            </div>
+            <div class="check">
+                <div class="filter-area">
+                    <div class="filter-item">
+                        <label for="time-range">时间范围：</label>
+                        <select name="year" id="year">
+                            <option value="">所有</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                            <option value="2017">2017</option>
+                            <option value="2016">2016</option>
+                        </select>
+                        <span>年</span>
+                        <select name="month" id="month">
+                            <option value="">不限</option>
+                            <option value="range">范围数据</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                        <span>月</span>
+                    </div>
+                    <div class="filter-item">
+                        <label for="source">数据来源：</label>
+                        <select name="source" id="source_place">
+                            <option value="every">不限</option>
+                            <option value="jcz">监测站</option>
+                            <option value="qxz">气象站</option>
+                            <option value="wx">卫星</option>
+                            <option value="swz">生物站</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="filter-btn " id="btn-query">查询</button>
+                        <button class="filter-btn " id="btn-reset">重置</button>
+                    </div>
+                </div>
+            </div>
+            <iframe src="/ouc/table_history_data.html" frameborder="1" id="table_history_iframe"></iframe>
+            <button id="lead_out">批量导出</button>
+        </div>
+
+        <div id="footer">
+        </div>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.menu-button');
+            const yearSelect = document.getElementById('year')
+            const monthSelect = document.getElementById('month')
+            const sourceSelect = document.getElementById('source_place')
+            const queryBtn = document.getElementById('btn-query')
+            const resetBtn = document.getElementById('btn-reset')
+            const iframe = document.getElementById('table_history_iframe')
+
+            if (queryBtn) {
+                queryBtn.addEventListener('click', function () {
+                    fliterIframeContent()
+                })
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    yearSelect.value = ''
+                    monthSelect.value = ''
+                    sourceSelect.value = 'every'
+                    fliterIframeContent()
+                })
+            }
+
+            function fliterIframeContent() {
+                try {
+                    if (!iframe.contentDocument && !iframe.contentWindow) {
+                        console.log('iframe尚未加载完成，等待加载...')
+                        iframe.onload = function () {
+                            fliterIframeContent()
+                        }
+                        return
+                    }
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document
+                    const yearValue = yearSelect.value
+                    const monthValue = monthSelect.value
+                    const sourceValue = sourceSelect.value
+                    const dataRows = iframeDoc.querySelectorAll('tbody tr')
+
+                    if (dataRows.length === 0) {
+                        console.log('No data found')
+                        return
+                    }
+
+                    dataRows.forEach(row => {
+                        row.classList.remove('hidden')
+                        let shouldHide = false
+                        //筛选年
+                        if (yearValue && yearValue !== '') {
+                            const timeCell = row.querySelector('td:nth-child(2)')
+                            if (timeCell) {
+                                const cellText = timeCell.textContent.trim();
+                                const match = (cellText === yearValue);
+                                if (!match) {
+                                    shouldHide = true;
+                                }
+                            }
+                        }
+                        //筛选月
+                        if (monthValue && monthValue !== '') {
+                            const timeCell = row.querySelector('td:nth-child(3)')
+                            if (timeCell) {
+                                const cellText = timeCell.textContent.trim()
+                                let match = false
+
+                                if(monthValue==='range'){
+                                    match= /^\d+-\d+$/.test(cellText)
+                                }
+                                else if (/^\d+$/.test(cellText)) {
+                                    match = (cellText === monthValue)
+                                }
+
+                                if (!match) {
+                                    shouldHide = true;
+                                }
+                            }
+                        }
+                        //筛选数据来源
+                        if (sourceValue && sourceValue !== 'every') {
+                            const sourceCell = row.querySelector('td:nth-child(4)');
+                            if (sourceCell) {
+                                let match = false
+                                switch (sourceValue) {
+                                    case 'jcz':
+                                        match = sourceCell.textContent.includes('监测站')
+                                        break;
+                                    case 'qxz':
+                                        match = sourceCell.textContent.includes('气象站')
+                                        break;
+                                    case 'wx':
+                                        match = sourceCell.textContent.includes('卫星')
+                                        break;
+                                    case 'swz':
+                                        match = sourceCell.textContent.includes('生物站')
+                                        break;
+                                }
+                                if (!match) {
+                                    shouldHide = true;
+                                }
+                            }
+                        }
+                        if (shouldHide) {
+                            row.classList.add('hidden');
+                        }
+                    })
+
+                } catch (error) {
+                    console.log('筛选时出错', error)
+                }
+            }
+
+            function resetIframeContent() {
+                try {
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    const dataRows = iframeDoc.querySelectorAll('tbody tr');
+                    dataRows.forEach(row => {
+                        row.classList.remove('hidden');
+                    })
+                } catch (error) {
+                    console.log('重置iframe内容时出错', error)
+                }
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function () {
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+        function goToPage(url) {
+            window.location.href = url;
+        };
+    </script>
+</body>
+
+</html>

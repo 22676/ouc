@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>latest data</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .table_container {
+            width: 1400px;
+            height: 500px;
+            margin: 0 auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        thead tr {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background-color: #2f94e1;
+            border: 1px solid black;
+            font-weight: bold;
+        }
+
+        td,
+        th {
+            width: 20%;
+            height: 50px;
+            border: 1px solid black;
+            text-align: center;
+            /* 将文本水平居中对齐 */
+            vertical-align: middle;
+            /* 将文本垂直居中对齐 */
+        }
+
+        tbody :hover {
+            background-color: #f5f9fc;
+        }
+
+        button {
+            background-color: #9eccef;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+        }
+
+        button:hover {
+            background-color: #2f94e1;
+        }
+        .hidden{
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="table_container">
+        <table>
+            <thead>
+                <tr>
+                    <th>数据名称</th>
+                    <th>年</th>
+                    <th>月</th>
+                    <th>数据来源</th>
+                    <th>数据格式</th>
+                    <th>操作</th>
+                <tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2023年9月水文数据集</td>
+                    <td>2023</td>
+                    <td>9</td>
+                    <td>各海域监测站</td>
+                    <td>CSV</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年9月气象数据集</td>
+                    <td>2023</td>
+                    <td>9</td>
+                    <td>各海洋气象站</td>
+                    <td>Excel</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年9月生物数据集</td>
+                    <td>2023</td>
+                    <td>9</td>
+                    <td>各海洋生物站</td>
+                    <td>CSV</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年8月水文数据集</td>
+                    <td>2023</td>
+                    <td>8</td>
+                    <td>各海域监测站</td>
+                    <td>Excel</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年8月气象数据集</td>
+                    <td>2023</td>
+                    <td>8</td>
+                    <td>各海洋气象站</td>
+                    <td>CSV</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年8月生物数据集</td>
+                    <td>2023</td>
+                    <td>8</td>
+                    <td>各海洋生物站</td>
+                    <td>Excel</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年7月水文数据集</td>
+                    <td>2023</td>
+                    <td>7</td>
+                    <td>各海域监测站</td>
+                    <td>CSV</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年7月气象数据集</td>
+                    <td>2023</td>
+                    <td>7</td>
+                    <td>各海洋气象站</td>
+                    <td>Excel</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年7月生物数据集</td>
+                    <td>2023</td>
+                    <td>7</td>
+                    <td>各海洋生物站</td>
+                    <td>CSV</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年第二季度综合数据集</td>
+                    <td>2023</td>
+                    <td>4-6</td>
+                    <td>所有站点</td>
+                    <td>ZIP</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2023年第一季度综合数据集</td>
+                    <td>2023</td>
+                    <td>1-3</td>
+                    <td>所有站点</td>
+                    <td>ZIP</td>
+                    <td><button>下载</button></td>
+                                    <tr>
+                    <td>2022年12月水文数据集</td>
+                    <td>2022</td>
+                    <td>12</td>
+                    <td>各海域监测站</td>
+                    <td>CSV</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2022年第三季度综合数据集</td>
+                    <td>2022</td>
+                    <td>7-9</td>
+                    <td>所有站点</td>
+                    <td>ZIP</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2022年生物年度数据集</td>
+                    <td>2022</td>
+                    <td>1-12</td>
+                    <td>各海洋生物站</td>
+                    <td>Excel</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2021年气象季度数据集（全4季）</td>
+                    <td>2021</td>
+                    <td>1-12</td>
+                    <td>各海洋气象站</td>
+                    <td>ZIP</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2021年6月水文数据集</td>
+                    <td>2021</td>
+                    <td>6</td>
+                    <td>东海监测站</td>
+                    <td>CSV</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2020年冬季生物数据集</td>
+                    <td>2020</td>
+                    <td>12-2</td>
+                    <td>黄海生物站</td>
+                    <td>Excel</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2020年年度综合数据集</td>
+                    <td>2020</td>
+                    <td>1-12</td>
+                    <td>所有卫星</td>
+                    <td>ZIP</td>
+                    <td><button>下载</button></td>
+                </tr>
+                <tr>
+                    <td>2020年3月气象数据集</td>
+                    <td>2020</td>
+                    <td>3</td>
+                    <td>各海洋气象站1-4</td>
+                    <td>CSV</td>
+                    <td><button>下载</button></td>
+                </tr>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</body>
+
+</html>

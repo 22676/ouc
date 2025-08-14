@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hydrology</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #container {
+            position: relative;
+            width: 1690px;
+            height: 950px;
+            background-color: grey;
+            margin: 0 auto;
+        }
+
+        #head {
+            position: relative;
+            width: 100%;
+            height: 10%;
+            background-color: rgb(82, 154, 249);
+            background-image: url('hai.png');
+            background-size: cover;
+            background-position: 60% 65%;
+            background-repeat: no-repeat;
+            margin: auto;
+        }
+
+        #menu {
+            background-image: url(yu1.jpeg);
+            width: 15%;
+            height: 85%;
+            float: left;
+            background-color: rgb(45, 124, 177);
+            margin: auto;
+        }
+
+        #content {
+            position: relative;
+            width: 85%;
+            height: 85%;
+            float: left;
+            background-color: #f0f7ff;
+            margin: auto;
+        }
+
+        #footer {
+            width: 100%;
+            height: 5%;
+            background-color: green;
+            clear: both;
+            margin: auto;
+        }
+
+        #head .search {
+            background-color: skyblue;
+            float: left;
+            margin-left: 300px;
+            width: 600px;
+            height: 50px;
+        }
+
+        .search input {
+            text-align: left;
+            float: left;
+            width: 500px;
+            height: 50px;
+            border: 1px solid skyblue;
+            font-size: 20px;
+            background-color: white;
+            color: #999;
+        }
+
+
+        .head_search_button {
+            float: left;
+            width: 98px;
+            height: 50px;
+            background-color: skyblue;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .head_search_button:hover {
+            background-color: rgb(58, 150, 255);
+            color: rgb(217, 212, 249);
+
+        }
+
+        .menu-button {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(129, 230, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button1 {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(58, 150, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button:hover {
+            background-color: rgb(58, 150, 255);
+        }
+
+        .menu-button.active {
+            background-color: rgb(58, 150, 255);
+        }
+
+        #content .title {
+            margin-top: 10px;
+            color: #2d7cb1;
+            border-bottom: 2px solid #59b1e6;
+            padding: 0 30px;
+        }
+
+        .filter-area {
+            margin-top: 10px;
+            background-color: #bbdefb;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            /* 自适应换行 */
+            gap: 20px;
+            /* 元素间距 */
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-item label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            min-width: 180px;
+        }
+
+        .filter-actions {
+            margin-left: auto;
+            /* 靠右对齐 */
+            display: flex;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-query {
+            background-color: #59b1e6;
+            color: white;
+        }
+
+        .btn-reset {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-query:hover {
+            background-color: #2d7cb1;
+        }
+
+        .btn-reset:hover {
+            background-color: #ddd;
+        }
+
+        #content .table {
+            margin-top: 30px;
+            width: 100%;
+            height: 500px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: auto;
+        }
+
+        .iframe_content {
+            width: 100%;
+            height: 98%;
+        }
+
+        .export-btn {
+            float: inline-end;
+            margin-right: 50px;
+            margin-top: 25px;
+            font-size: 16px;
+            color: #ffffff;
+            background-color: #59b1e6;
+            border: none;
+            border-radius: 4px;
+            height: 40px;
+            transition: background-color 0.3s;
+        }
+
+        .export-btn:hover {
+            background-color: #2d7cb1;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+        <div id="head">
+            <br>
+            <h1 style="margin-left: 50px; margin-top: -5px; color: rgb(197, 252, 254);  float: left;"><b>海洋数据收集系统</b>
+            </h1>
+            <div class="search">
+                <input type="button" value="请输入搜索内容" onclick="goToPage('/ouc/page_search.html')">
+                <button type="button" class="head_search_button">搜索</button>
+            </div>
+        </div>
+
+        <div id="menu">
+            <h2 style="margin-left:30px ;color:bisque"><b><i>导航栏</i><button type="button" class="menu-button"
+                        onclick="goToPage('index.html')">首页</button></b></h2>
+            <div class="data_control">
+                <p id="menu_p1" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分类管理</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_hydrology.html')">水文数据</button>
+                <br><br>
+                <button type="button" class="menu-button1">气象数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_biology.html')">生物数据</button>
+            </div>
+
+            <div class="data_collection">
+                <p id="menu_p2" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据操作</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_collect_data.html')">数据采集</button>
+            </div>
+
+            <div class="data_analyse">
+                <p id="menu_p3" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分析</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_history_data.html')">历史数据</button>
+                <br><br>
+                <button type="button" class="menu-button"
+                    onclick="goToPage('/ouc/page_history_data_analyze.html')">历史查询分析</button>
+            </div>
+
+            <div class="my_subscribe">
+                <p id="menu_p4" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>用户服务</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_subscribe.html')">我的订阅</button>
+            </div>
+
+        </div>
+
+        <div id="content">
+            <div class="title">
+                <h3 style="font-size: 30px;"><b><i>气象数据</i></b></h3>
+            </div>
+            <div class="select">
+                <div class="filter-area">
+                    <div class="filter-item">
+                        <label for="time-range">时间范围：</label>
+                        <input type="date" id="time-range-start">
+                        <span>至</span>
+                        <input type="date" id="time-range-end">
+                    </div>
+                    <div class="filter-item">
+                        <label for="station">监测海域：</label>
+                        <select id="station">
+                            <option value="every">全部海域</option>
+                            <option value="A">东海</option>
+                            <option value="B">南海</option>
+                            <option value="C">黄海</option>
+                            <option value="D">渤海</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="parameter">参数类型：</label>
+                        <select id="parameter">
+                            <option value="0">全部参数</option>
+                            <option value="1">风速</option>
+                            <option value="2">气压</option>
+                            <option value="3">降水量</option>
+                            <option value="4">能见度</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="filter-btn btn-query">查询</button>
+                        <button class="filter-btn btn-reset">重置</button>
+                    </div>
+                </div>
+            </div>
+            <div class="table">
+                <iframe class='iframe_content' src="/ouc/table_weather_data.html" frameborder="0"></iframe>
+            </div>
+            <button class="export-btn">批量导出</button>
+        </div>
+
+        <div id="footer">
+        </div>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.menu-button');
+            const selectStation = document.getElementById('station');
+            const selectParameter = document.getElementById('parameter');
+            const timeStartInput = document.getElementById('time-range-start');
+            const timeEndInput = document.getElementById('time-range-end');
+            const queryBtn = document.querySelector('.btn-query');
+            const resetBtn = document.querySelector('.btn-reset');
+            const iframe = document.querySelector('.iframe_content');
+            const startInput = document.getElementById('time-range-start')
+            const endInput = document.getElementById('time-range-end')
+
+            if (queryBtn) {
+                queryBtn.addEventListener('click', function () {
+                    const startData = startInput.value ? new Date(startInput.value) : null
+                    const endData = endInput.value ? new Date(endInput.value) : null
+                    if (startData && endData && startData > endData) {
+                        alert('开始时间不能大于结束时间')
+                        return
+                    }
+                    filterIframeContent();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    selectStation.value = 'every';
+                    selectParameter.value = '0';
+                    timeStartInput.value = '';
+                    timeEndInput.value = '';
+                    resetIframeContent();
+                });
+            }
+
+            function filterIframeContent() {
+                try {
+                    if (!iframe.contentDocument && !iframe.contentWindow) {
+                        console.log('iframe尚未加载完成，等待加载...');
+                        iframe.onload = function () {
+                            filterIframeContent();
+                        };
+                        return;
+                    }
+
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    const stationValue = selectStation.value;
+                    const parameterValue = selectParameter.value;
+                    const dataRows = iframeDoc.querySelectorAll('tbody tr');
+                    const startTime = timeStartInput.value ? new Date(timeStartInput.value) : null;
+                    const endTime = timeEndInput.value ? new Date(timeEndInput.value) : null;
+                    if (dataRows.length === 0) {
+                        console.log('未找到数据行');
+                        return;
+                    }
+
+                    dataRows.forEach(row => {
+                        row.classList.remove('hidden');
+
+                        let shouldHide = false;
+
+                        // 海域筛选
+                        if (stationValue && stationValue !== 'every') {
+                            const placeCell = row.querySelector('td:nth-child(2)');
+                            if (placeCell) {
+                                const placeText = placeCell.textContent.trim();
+                                let match = false;
+                                switch (stationValue) {
+                                    case 'A':
+                                        match = placeText.includes('东海')
+                                        break;
+                                    case 'B':
+                                        match = placeText.includes('南海')
+                                        break;
+                                    case 'C':
+                                        match = placeText.includes('黄海')
+                                        break;
+                                    case 'D':
+                                        match = placeText.includes('渤海')
+                                        break;
+                                }
+
+                                if (!match) {
+                                    shouldHide = true;
+                                }
+                            }
+                        }
+
+                        // 参数类型筛选
+                        if (parameterValue && parameterValue !== '0') {
+                            const indicatorCell = row.querySelector('td:nth-child(3)');
+                            if (indicatorCell) {
+                                const indicatorText = indicatorCell.textContent.trim();
+                                let match = false;
+                                switch (parameterValue) {
+                                    case '1':
+                                        match = indicatorText.includes('风速')
+                                        break;
+                                    case '2':
+                                        match = indicatorText.includes('气压');
+                                        break;
+                                    case '3':
+                                        match = indicatorText.includes('降水量')
+                                        break;
+                                    case '4':
+                                        match = indicatorText.includes('能见度')
+                                        break;
+                                }
+
+                                if (!match) {
+                                    shouldHide = true;
+                                }
+                            }
+                        }
+
+                        //时间筛选
+                        if ((startTime || endTime) && !shouldHide) {
+                            const timeCell = row.querySelector('td:nth-child(1)')
+                            if (timeCell) {
+                                const timeText = timeCell.textContent.trim()
+                                const rowTime = new Date(timeText)
+                                if (!isNaN(rowTime.getTime())) {
+                                    if (startTime && rowTime < startTime) {
+                                        shouldHide = true
+                                    }
+                                    if (endTime && rowTime > endTime) {
+                                        shouldHide = true
+                                    }
+                                }
+                            }
+                        }
+                        
+                        // 根据筛选结果隐藏或显示行
+                        if (shouldHide) {
+                            row.classList.add('hidden');
+                        }
+                    });
+
+                    console.log('筛选完成，共处理', dataRows.length, '行数据');
+
+                } catch (error) {
+                    console.error('筛选iframe内容时出错:', error);
+                }
+            }
+
+
+            function resetIframeContent() {
+                try {
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    const dataRows = iframeDoc.querySelectorAll('tbody tr');
+
+                    dataRows.forEach(row => {
+                        row.classList.remove('hidden');
+                    });
+
+                    console.log('iframe内容已重置');
+                } catch (error) {
+                    console.error('重置iframe内容时出错:', error);
+                }
+            }
+
+            iframe.onload = function () {
+                console.log('iframe加载完成');
+                filterIframeContent();
+            };
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function () {
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        function goToPage(url) {
+            window.location.href = url;
+        };
+    </script>
+</body>
+
+</html>

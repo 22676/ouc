@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+        }
+  :root {
+            --primary-color: #1976d2;
+            --secondary-color: #64b5f6;
+            --light-color: #e3f2fd;
+            --accent-color: #bbdefb;
+            --text-color: #263238;
+            --white: #fff;
+            --border-color: #bbdefb;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        #container {
+            position: relative;
+            width: 1690px;
+            height: 950px;
+            background-color: grey;
+            margin: 0 auto;
+        }
+
+        #head {
+            position: relative;
+            width: 100%;
+            height: 10%;
+            background-color: rgb(82, 154, 249);
+            background-image: url('hai.png');
+            background-size: cover;
+            background-position: 60% 65%;
+            background-repeat: no-repeat;
+            margin: auto;
+        }
+
+        #menu {
+            background-image:url(yu1.jpeg) ;
+            width: 15%;
+            height: 85%;
+            float: left;
+            background-color: rgb(45, 124, 177);
+            margin: auto;
+        }
+
+        #content {
+            position: relative;
+            width: 85%;
+            height: 85%;
+            float: left;
+            background-color: #f0f7ff;
+            margin: auto;
+        }
+
+        #footer {
+            width: 100%;
+            height: 5%;
+            background-color: green;
+            clear: both;
+            margin: auto;
+        }
+
+        #head .search {
+            background-color: skyblue;
+            float: left;
+            margin-left: 300px;
+            width: 600px;
+            height: 50px;
+        }
+
+         .search input {
+            text-align: left;
+            float: left;
+            width: 500px;
+            height: 50px;
+            border: 1px solid skyblue;
+            font-size: 20px;
+            background-color: white;
+            color: #999;
+        }
+
+
+        .head_search_button {
+            float: left;
+            width: 98px;
+            height: 50px;
+            background-color: skyblue;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .head_search_button:hover {
+            background-color: rgb(58, 150, 255);
+            color: rgb(217, 212, 249);
+
+        }
+
+        .menu-button {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(129, 230, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button1 {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(58, 150, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button:hover {
+            background-color: rgb(58, 150, 255);
+        }
+
+        .menu-button.active {
+            background-color: rgb(58, 150, 255);
+        }
+
+        #content .title {
+            margin-top: 10px;
+            color: #2d7cb1;
+            border-bottom: 2px solid #59b1e6;
+            padding: 0 30px;
+        }
+
+         #select_container {
+            position: relative;
+            background-color: #bbdefb;
+            border-radius: 10px;
+            box-shadow:rgb(59, 53, 53);
+            padding: 10px 20px;
+          width: 1396px;
+          height: 228px;
+        }
+
+        #select_container h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        label {
+            color: var(--text-color);
+            font-weight: 500;
+            margin-right: 8px;
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--white);
+            color: var(--text-color);
+            font-size: 16px;
+            transition: var(--transition);
+            margin-right: 15px;
+        }
+
+        select:hover, select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+        }
+
+        input[type="date"] {
+            padding: 7px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        input[type="date"]:hover, input[type="date"]:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            margin: 0 10px 0 20px;
+            accent-color: var(--primary-color);
+        }
+
+        #which_target {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        #select_button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            left: 1200px;
+            top: 180px;
+        }
+
+        #select_button:hover {
+            background-color: #1565c0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .type, .indicator, .filter-item, .select_source {
+            margin-bottom: 15px;
+            position: relative;
+            top: 0;
+            left: 0;
+            display: inline-block;
+            margin-right: 30px;
+            vertical-align: top;
+        }
+        #table_container {
+            height: 35%;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .select_data_iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            border: none;
+        }
+
+        #table_container {
+
+            background-color: none;
+            width: 600px;
+            height: 440px;
+        }
+
+        .select_data_iframe {
+            background-color: white;
+            position: absolute;
+            top: 367px;
+            left: 0;
+            border: 1px solid black;
+            width: 598px;
+            height: 440px;
+            margin: 0 auto;
+        }
+
+        #picture_container {
+            position: absolute;
+            width: 836px;
+            height: 440px;
+            left: 600px;
+            top: 367px;
+            background-color: pink;
+        }
+
+        .checkbox {
+            left: 10px;
+            top: 10px;
+            height: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+        <div id="head">
+            <br>
+            <h1 style="margin-left: 50px; margin-top: -5px; color: rgb(197, 252, 254);  float: left;"><b>海洋数据收集系统</b>
+            </h1>
+            <div class="search">
+                <input type="button" value="请输入搜索内容" onclick="goToPage('/ouc/page_search.html')">
+                <button type="button" class="head_search_button">搜索</button>
+            </div>
+        </div>
+
+        <div id="menu">
+            <h2 style="margin-left:30px ;color:bisque"><b><i>导航栏</i><button type="button" class="menu-button"
+                        onclick="goToPage('index.html')">首页</button></b></h2>
+            <div class="data_control">
+                <p id="menu_p1" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分类管理</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_hydrology.html')">水文数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_weather.html')">气象数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_biology.html')">生物数据</button>
+            </div>
+
+            <div class="data_collection">
+                <p id="menu_p2" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据操作</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_collect_data.html')">数据采集</button>
+            </div>
+
+            <div class="data_analyse">
+                <p id="menu_p3" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分析</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_history_data.html')">历史数据</button>
+                <br><br>
+                <button type="button" class="menu-button1">历史查询分析</button>
+            </div>
+
+            <div class="my_subscribe">
+                <p id="menu_p4" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>用户服务</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_subscribe.html')">我的订阅</button>
+            </div>
+
+        </div>
+
+        <div id="content">
+            <div class="title">
+                <h3 style="font-size: 30px;"><b><i>历史查询分析</i></b></h3>
+            </div>
+          
+            <div id="select_container">
+                <h2>筛选条件</h2>
+                <div class="type">
+                    <label for="data_type">数据类型：</label>
+                    <select id="type_select">
+                        <option value="">请选择数据类型</option>
+                        <option value="hydrology">水文数据</option>
+                        <option value="weather">气象数据</option>
+                        <option value="biology">生物数据</option>
+                    </select>
+                </div>
+                
+                <div class="indicator">
+                    <label for="indicator_name">指标名称：</label>
+                    <select id="indicator_select" disabled>
+                        <option value="next">请先选则类型</option>
+                    </select>
+                </div>
+                
+                <div class="filter-item">
+                    <label for="start_time">开始时间：</label>
+                    <input type="date" id="start_time" >
+                </div>
+                
+                <div class="filter-item">
+                    <label for="end_time">结束时间：</label>
+                    <input type="date" id="end_time">
+                </div>
+                
+                <div class="select_source">
+                    <label for="data_source">数据来源：</label>
+                    <select id="data_source">
+                        <option value="all">全部</option>
+                        <option value="sensor">传感器</option>
+                        <option value="station">监测站</option>
+                        <option value="satellite">卫星</option>
+                        <option value="ship">调查船</option>
+                    </select>
+                </div>
+                
+                <div id="which_target">
+                    <label>分析目标：</label>
+                    <input type="checkbox" class="checkbox" id="target1" checked>
+                    <label for="target1">历史分位数</label>
+                    <input type="checkbox" class="checkbox" id="target2" checked>
+                    <label for="target2">移动平均偏差</label>
+                    <input type="checkbox" class="checkbox" id="target3">
+                    <label for="target3">波动率</label>
+                </div>
+                
+                <div id="which_chart">
+                    <label>图表类型：</label>
+                    <input type="checkbox" class="checkbox" id="chart1" checked>
+                    <label for="chart1">趋势折线图</label>
+                    <input type="checkbox" class="checkbox" id="chart2">
+                    <label for="chart2">趋势曲线图</label>
+                    <input type="checkbox" class="checkbox" id="chart3">
+                    <label for="chart3">分布直方图</label>
+                </div>
+                
+                <button id="select_button">查询</button>
+            </div>
+            </form>
+            <div class="table" id="table_container">
+                <iframe class="select_data_iframe" src="/ouc/table_analyze_select_data.html" frameborder="1"></iframe>
+            </div>
+            <div id="picture_container">
+                <img src="#" alt="趋势折线图" style="float: left; width: 50%; height: 50%; color: #59b1e6;">
+                <img src="#" alt="趋势曲线图" style="float: right; width: 50%; height: 50%; color: #59b1e6;">
+                <span style="color: green;"> &#47 &#47这里想通过js实现根据勾选来展示不同的显示内容</span>
+            </div>
+
+        </div>
+
+        <div id="footer">
+        </div>
+
+    </div>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 处理菜单按钮
+            const menuButtons = document.querySelectorAll('.menu-button');
+            menuButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    menuButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            updateIndicatorOption()
+        });
+        
+        function goToPage(url) {
+            window.location.href = url;
+        };
+
+        const indicatorData = {
+            hydrology: [
+                { value: 'sw', text: '水温' },
+                { value: 'yd', text: '盐度' },
+                { value: 'ss', text: '水深' },
+                { value: 'ls', text: '流速' },
+                { value: 'll', text: '流量' },
+            ],
+            weather: [
+                { value: 'fs', text: '风速' },
+                { value: 'jsl', text: '降水量' },
+                { value: 'njd', text: '能见度' },
+                { value: 'p', text: '气压' },
+            ],
+            biology: [
+                { value: 'swzlffd', text: '生物种类丰富度' },
+                { value: 'swl', text: '生物量' },
+                { value: 'swjll', text: '生物积累量' },
+                { value: 'swdyszs', text: '生物多样性指数' },
+                { value: 'yszqzb', text: '优势种群占比' }
+            ]
+        }
+        
+        const typeSelect=document.getElementById('type_select')
+        const indicatorSelect=document.getElementById('indicator_select')
+        typeSelect.addEventListener('change',updateIndicatorOption)
+        function updateIndicatorOption(){
+            indicatorSelect.innerHTML=''
+            const typeValue=typeSelect.value
+            if(typeValue&&typeValue!==''){
+                indicatorSelect.disabled=false
+                const defaultOption=document.createElement('option')
+                defaultOption.value=''
+                defaultOption.text='请选择指标'
+                indicatorSelect.appendChild(defaultOption)
+
+                indicatorData[typeValue].forEach(indicator=>{
+                  const option=document.createElement('option')
+                  option.value=indicator.value
+                  option.text=indicator.text
+                  indicatorSelect.appendChild(option)
+                })
+            }else{
+                indicatorSelect.disabled=true
+                const defaultOption=document.createElement('option')
+                defaultOption.value=''
+                defaultOption.text='请先选择类型'
+                indicatorSelect.appendChild(defaultOption)
+            }
+        }
+
+    </script>
+</body>
+
+</html>

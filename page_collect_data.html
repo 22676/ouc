@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hydrology</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #container {
+            position: relative;
+            width: 1690px;
+            height: 950px;
+            background-color: grey;
+            margin: 0 auto;
+        }
+
+        #head {
+            position: relative;
+            width: 100%;
+            height: 10%;
+            background-color: rgb(82, 154, 249);
+            background-image: url('hai.png');
+            background-size: cover;
+            background-position: 60% 65%;
+            background-repeat: no-repeat;
+            margin: auto;
+        }
+
+        #menu {
+            background-image:url(yu1.jpeg) ;
+            width: 15%;
+            height: 85%;
+            float: left;
+            background-color: rgb(45, 124, 177);
+            margin: auto;
+        }
+
+        #content {
+            position: relative;
+            width: 85%;
+            height: 85%;
+            float: left;
+            background-color: #f0f7ff;
+            margin: auto;
+        }
+
+        #footer {
+            width: 100%;
+            height: 5%;
+            background-color: green;
+            clear: both;
+            margin: auto;
+        }
+
+        #head .search {
+            background-color: skyblue;
+            float: left;
+            margin-left: 300px;
+            width: 600px;
+            height: 50px;
+        }
+
+         .search input {
+            text-align: left;
+            float: left;
+            width: 500px;
+            height: 50px;
+            border: 1px solid skyblue;
+            font-size: 20px;
+            background-color: white;
+            color: #999;
+        }
+
+
+        .head_search_button {
+            float: left;
+            width: 98px;
+            height: 50px;
+            background-color: skyblue;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .head_search_button:hover {
+            background-color: rgb(58, 150, 255);
+            color: rgb(217, 212, 249);
+
+        }
+
+        .menu-button {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(129, 230, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+        .menu-button1 {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(58, 150, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button:hover {
+            background-color: rgb(58, 150, 255);
+        }
+
+        .menu-button.active {
+            background-color: rgb(58, 150, 255);
+        }
+
+       #content .title {
+            margin-top: 10px;
+            color: #2d7cb1;
+            border-bottom: 2px solid #59b1e6;
+            padding: 0 30px;
+        }
+
+        .filter-box {
+            display: inline-block;
+            width: 400px;
+            padding: 20px;
+            background-color: #bbdefb;
+            border-radius: 8px;
+            font-family: sans-serif;
+        }
+
+        .filter-box h3 {
+            margin: 0 0 15px;
+            font-size: 18px;
+        }
+
+        .form-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .form-item label {
+            width: 80px;
+            text-align: right;
+            margin-right: 10px;
+        }
+
+        .form-item select,
+        .form-item input[type="date"] {
+            flex: 1;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .form-item span {
+            margin: 0 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-group button {
+            padding: 8px 16px;
+            background-color: #fff;
+            border: 1px solid #90caf9;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-group button:hover {
+            background-color: #90caf9;
+            color: #fff;
+        }
+
+        .import-container {
+            position: absolute;
+            width: 700px;
+            padding: 20px;
+            top: 106px;
+            left: 500px;
+            background-color: #bbdefb;
+            border-radius: 8px;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .import-container h3 {
+            margin: 0 0 15px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .row label {
+            margin-right: 8px;
+        }
+
+        .select-box {
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .file-input {
+            padding: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .ml-20 {
+            margin-left: 20px;
+        }
+
+        .desc {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+        }
+
+        .data-table th,
+        .data-table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .data-table th {
+            background-color: #f5f5f5;
+        }
+
+        .data-table input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 4px 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: 1px solid #90caf9;
+            border-radius: 4px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #90caf9;
+            color: #fff;
+        }
+
+        .import-btn {
+            border-color: #42a5f5;
+        }
+
+        #collection_iframe {
+            width: 1424px;
+            height: 350px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+        <div id="head">
+            <br>
+            <h1 style="margin-left: 50px; margin-top: -5px; color: rgb(197, 252, 254);  float: left;"><b>海洋数据收集系统</b>
+            </h1>
+            <div class="search">
+                <input type="button" value="请输入搜索内容" onclick="goToPage('/ouc/page_search.html')">
+                <button type="button" class="head_search_button">搜索</button>
+            </div>
+        </div>
+ <div id="menu">
+            <h2 style="margin-left:30px ;color:bisque"><b><i>导航栏</i><button type="button" class="menu-button" onclick="goToPage('index.html')">首页</button></b></h2>
+            <div class="data_control">
+                <p id="menu_p1" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分类管理</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_hydrology.html')">水文数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_weather.html')">气象数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_biology.html')">生物数据</button>
+            </div>
+
+            <div class="data_collection">
+                <p id="menu_p2" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据操作</b></p>
+                <button type="button" class="menu-button1">数据采集</button>
+            </div>
+
+            <div class="data_analyse">
+                <p id="menu_p3" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分析</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_history_data.html')">历史数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_history_data_analyze.html')">历史查询分析</button>
+            </div>
+
+            <div class="my_subscribe">
+                <p id="menu_p4" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>用户服务</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_subscribe.html')">我的订阅</button>
+            </div>
+
+        </div>
+        <div id="content">
+            <div class="title">
+                <h3 style="font-size: 30px;"><b><i>数据采集</i></b></h3>
+            </div>
+            <div class="filter-box">
+                <h3>外部数据采集</h3>
+                <div class="form-item">
+                    <label for="collect-location">采集海域：</label>
+                    <select name="collect-location" id="collect-location">
+                        <option value="place_every">所有</option>
+                        <option value="place1">黄海</option>
+                        <option value="place2">渤海</option>
+                        <option value="place3">东海</option>
+                        <option value="place4">南海</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label for="data-source">数据源：</label>
+                    <select name="data-source" id="data-source">
+                        <option value="sensor_every">所有</option>
+                        <option value="sensor1">传感器1</option>
+                        <option value="sensor2">传感器2</option>
+                        <option value="satellite1">卫星2</option>
+                        <option value="satellite2">卫星2</option>
+                    </select>
+                </div>
+                <div class="form-item">
+                    <label>采集时间范围：</label>
+                    <input type="date" name="start-date" placeholder="请选择日期">
+                    <span>至</span>
+                    <input type="date" name="end-date" placeholder="请选择日期">
+                </div>
+                <div class="btn-group">
+                    <button type="button">立即采集</button>
+                    <button type="button">定时采集</button>
+                </div>
+            </div>
+            <div class="import-container">
+                <h3>手动导入</h3>
+                <div class="row">
+                    <label>数据类型：</label>
+                    <select class="select-box">
+                        <option value="hhydrology">水文数据</option>
+                        <option value="weather">气象数据</option>
+                        <option value="biology">生物数据</option>
+                    </select>
+                    <label class="ml-20">批量上传文件：</label>
+                    <input type="file" class="file-input" />
+                </div>
+                <p class="desc">手动输入：</p>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>数据时间</th>
+                            <th>数据来源</th>
+                            <th>数据指标</th>
+                            <th>当前值</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" /></td>
+                            <td><input type="text" /></td>
+                            <td><input type="text" /></td>
+                            <td><input type="text" /></td>
+                            <td><input type="text" /></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="btn-group">
+                    <button class="btn import-btn">立即采集</button>
+                </div>
+            </div>
+            <h3 style="margin-left: 20px;"><strong><b>采集展示</b></strong></h3>
+            <iframe src="/ouc/table_collection.html" frameborder="0" id="collection_iframe"></iframe>
+        </div>
+
+        <div id="footer">
+        </div>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.menu-button');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function () {
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+        function goToPage(url) {
+            window.location.href = url;
+        };
+    </script>
+</body>
+
+</html>

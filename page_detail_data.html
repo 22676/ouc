@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #container {
+            position: relative;
+            width: 1690px;
+            height: 950px;
+            background-color: grey;
+            margin: 0 auto;
+        }
+
+        #head {
+            position: relative;
+            width: 100%;
+            height: 10%;
+            background-color: rgb(82, 154, 249);
+            background-image: url('hai.png');
+            background-size: cover;
+            background-position: 60% 65%;
+            background-repeat: no-repeat;
+            margin: auto;
+        }
+
+        #menu {
+            background-image:url(yu1.jpeg) ;
+            width: 15%;
+            height: 85%;
+            float: left;
+            background-color: rgb(45, 124, 177);
+            margin: auto;
+        }
+
+        #content {
+            position: relative;
+            width: 85%;
+            height: 85%;
+            float: left;
+            background-color: #f0f7ff;
+            margin: auto;
+        }
+
+        #footer {
+            width: 100%;
+            height: 5%;
+            background-color: green;
+            clear: both;
+            margin: auto;
+        }
+
+        #head .search {
+            background-color: skyblue;
+            float: left;
+            margin-left: 300px;
+            width: 600px;
+            height: 50px;
+        }
+
+         .search input {
+            text-align: left;
+            float: left;
+            width: 500px;
+            height: 50px;
+            border: 1px solid skyblue;
+            font-size: 20px;
+            background-color: white;
+            color: #999;
+        }
+
+
+        .head_search_button {
+            float: left;
+            width: 98px;
+            height: 50px;
+            background-color: skyblue;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .head_search_button:hover {
+            background-color: rgb(58, 150, 255);
+            color: rgb(217, 212, 249);
+
+        }
+
+        .menu-button {
+            width: 50%;
+            height: 40px;
+            background-color: rgb(129, 230, 255);
+            margin-left: 10%;
+            transition: background-color 0.3s;
+            border-radius: 10px;
+        }
+
+        .menu-button:hover {
+            background-color: rgb(58, 150, 255);
+        }
+
+        .menu-button.active {
+            background-color: rgb(58, 150, 255);
+        }
+
+        #detailbox {
+            background-color: none;
+            border-radius: 10px;
+            width: 100%;
+            height: 60%;
+            margin-top: 2%;
+        }
+
+        #detailbox .leftbox {
+            border: 1px solid rgb(58, 150, 255);
+            float: left;
+            width: 40%;
+            height: 100%;
+            background-color: #bbdefb;
+            border-radius: 10px;
+            margin-left: 3%;
+        }
+
+        #detailbox .rightbox {
+            border: 1px solid rgb(58, 150, 255);
+            float: right;
+            width: 50%;
+            height: 100%;
+            background-color: #bbdefb;
+            border-radius: 10px;
+            margin-right: 3%;
+            position: relative;
+        }
+
+        #content .title {
+            margin-top: 10px;
+            color: #2d7cb1;
+            border-bottom: 2px solid #59b1e6;
+            padding: 0 30px;
+        }
+
+        #back-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            padding: auto;
+            transition: background-color 0.3s;
+            background-color: #59b1e6;
+            color: white;
+            float: right;
+            margin-top: 20px;
+        }
+
+        #back-btn:hover {
+            background-color: #2d7cb1;
+        }
+
+        .info span.title1 {
+            font-weight: 700;
+            font-size: 20px;
+            margin-left: 20px;
+        }
+
+        .info span.content {
+            font-size: 18px;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        #button-group {
+            background-color: none;
+            display: inline-block;
+            position: absolute;
+            left: 100px;
+            top: 80px;
+            width: 70%;
+            height: 50%;
+        }
+
+        .photo_btn {
+            background-color: #59b1e6;
+            color: white;
+            border: none;
+            width: 48%;
+            height: 48%;
+            margin-top: 5px;
+            font-size: xx-large;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .photo_btn:hover {
+            background-color: #1870b4;
+        }
+
+        .photo_btn.active {
+            background-color: #1364a3 !important;
+        }
+
+        .date_select {
+            display: inline-block;
+            margin-top: 300px;
+            font-size: xx-large;
+            margin-left: 40px;
+        }
+
+        .photo-out {
+            width: 100px;
+            height: 40px;
+            margin-left: 200px;
+            background-color: rgb(129, 230, 255);
+            border: 1px solid rgb(58, 150, 255);
+        }
+
+        .photo-out:hover {
+            background-color: #2d7cb1;
+        }
+
+        .col-data {
+            margin-top: 10px;
+            width: 100%;
+            height: 150px;
+            line-height: 50px;
+        }
+
+        .col-data span {
+            display: inline-block;
+            margin-left: 100px;
+            font-size: large;
+            font-weight: 500;
+        }
+
+        .span-content {
+            display: inline-block;
+            font-size: large;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+        <div id="head">
+            <br>
+            <h1 style="margin-left: 50px; margin-top: -5px; color: rgb(197, 252, 254);  float: left;"><b>海洋数据收集系统</b>
+            </h1>
+            <div class="search">
+                <input type="button" value="请输入搜索内容" onclick="goToPage('/ouc/page_search.html')">
+                <button type="button" class="head_search_button">搜索</button>
+            </div>
+        </div>
+
+        <div id="menu">
+            <h2 style="margin-left:30px ;color:bisque"><b><i>导航栏</i><button type="button" class="menu-button"
+                        onclick="goToPage('index.html')">首页</button></b></h2>
+            <div class="data_control">
+                <p id="menu_p1" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分类管理</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_hydrology.html')">水文数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_weather.html')">气象数据</button>
+                <br><br>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_biology.html')">生物数据</button>
+            </div>
+
+            <div class="data_collection">
+                <p id="menu_p2" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据操作</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_collect_data.html')">数据采集</button>
+            </div>
+
+            <div class="data_analyse">
+                <p id="menu_p3" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>数据分析</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_history_data.html')">历史数据</button>
+                <br><br>
+                <button type="button" class="menu-button"
+                    onclick="goToPage('/ouc/page_history_data_analyze.html')">历史查询分析</button>
+            </div>
+
+            <div class="my_subscribe">
+                <p id="menu_p4" style=" margin-left: 30px; font-size: x-large;color:bisque;"><b>用户服务</b></p>
+                <button type="button" class="menu-button" onclick="goToPage('/ouc/page_subscribe.html')">我的订阅</button>
+            </div>
+
+        </div>
+
+        <div id="content">
+            <div class="title">
+                <h3 style="font-size: 30px;display: inline-block;"><b><i>X数据详情</i></b></h3>
+                <button id="back-btn">←返回</button>
+            </div>
+            <div id="detailbox">
+                <div class="leftbox">
+                    <h3 style="font-size: 30px; margin-top: 15px; margin-left:40%; height:30px">基本信息</h3>
+                    <div class="info">
+                        <div class="info-item">
+                            <span class="title1" style="margin-top: 30px;">数据名称：</span>
+                            <span class="content">{{data_name}}</span>
+                        </div>
+                        <div class="info-value" style="margin-top: 35px;">
+                            <span class="title1">数据值：</span>
+                            <span class="content">{{data}}</span>
+                        </div>
+                        <div class="info-unit" style="margin-top: 35px;">
+                            <span class="title1">单位：</span>
+                            <span class="content">{{unit}}</span>
+                        </div>
+                        <div class="info-defi" style="margin-top: 35px;">
+                            <span class="title1">定义：</span>
+                            <span class="content">{{definition}}</span>
+                        </div>
+                        <div class="info-source" style="margin-top: 35px;">
+                            <span class="title1">来源海域：</span>
+                            <span class="content">{{source}}</span>
+                        </div>
+                        <div class="info-range" style="margin-top: 35px;">
+                            <span class="title1">正常范围：</span>
+                            <span class="content">{{range}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="rightbox">
+                    <h2 style="font-size: 30px; margin-top: 15px; margin-left:230px; height:30px">同来源历史走势图</h2>
+                    <form action="#" method="post">
+                        <div id="button-group">
+                            <input type="button" name="photo" class="photo_btn" value="折线图">
+                            <input type="button" name="photo" class="photo_btn" value="曲线图">
+                            <br>
+                            <input type="button" name="photo" class="photo_btn" value="柱形图">
+                            <input type="button" name="photo" class="photo_btn" value="饼图">
+                        </div>
+                        <div class="date_select">
+                            <label for="time-range">时间范围：</label>
+                            <br>
+                            <input type="date" id="time-range-start" style="width: 130px; height: 25px;">
+                            <span>至</span>
+                            <input type="date" id="time-range-end" style="width: 130px; height: 25px;">
+                        </div>
+                        <button class="photo-out" type="submit">导出图片</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-data" style="background-color: none;">
+                <span>数据录入时间：<div class="span-content">abbfuba</div></span>
+                <br>
+                <span>采集方式：<div class="span-content">abbfuba</div></span>
+                <br>
+                <span>采集数据设备：<div class="span-content">abbfuba</div></span>
+
+            </div>
+        </div>
+
+        <div id="footer">
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 处理菜单按钮
+            const menuButtons = document.querySelectorAll('.menu-button');
+            menuButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    menuButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // 处理图表按钮颜色切换
+            const photoButtons = document.querySelectorAll('.photo_btn');
+            photoButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                });
+            });
+
+            //处理返回按钮
+            const backBtn = document.getElementById('back-btn');
+            if(backBtn){
+                backBtn.addEventListener('click', function () {
+                    window.history.back();
+                });
+            }
+        });
+        function goToPage(url) {
+            window.location.href = url;
+        };
+    </script>
+</body>
+
+</html>
